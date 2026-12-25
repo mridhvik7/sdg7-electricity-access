@@ -1,0 +1,45 @@
+Rows and columns: (144, 7)
+Missing values:
+ country                   0
+country_code              0
+year                      0
+electricity_access_pct    0
+rural_access_pct          3
+urban_access_pct          0
+urban_rural_gap_pp        3
+Duplicate country-years: 0
+First five rows:
+    country country_code  year  electricity_access_pct  rural_access_pct  urban_access_pct  urban_rural_gap_pp
+Bangladesh          BGD  2000                    32.0              16.8              81.2                64.4
+Bangladesh          BGD  2001                    35.0              21.5              77.6                56.1
+Bangladesh          BGD  2002                    37.8              24.3              78.7                54.4
+Bangladesh          BGD  2003                    40.5              27.1              79.7                52.6
+Bangladesh          BGD  2004                    40.6              27.9              76.6                48.7
+NumPy array shape: (144, 3)
+Observed rates outside 0–100%: 0
+
+Endpoint comparison:
+             gap_2000_pp  gap_2023_pp  reduction_pp
+country                                           
+Bhutan             87.9          0.0          87.9
+Bangladesh         64.4         -0.1          64.5
+Nepal              64.1          2.6          61.5
+India              40.2          0.8          39.4
+Pakistan           31.0          7.2          23.8
+Sri Lanka          22.5          0.0          22.5
+
+Mean annual gap by country (available years):
+ country
+Bangladesh    34.11
+Bhutan        30.86
+India         21.35
+Nepal         32.91
+Pakistan      16.94
+Sri Lanka      9.99
+
+Descriptive statistics (access rates in %, gap in pp):
+           count   mean  median    std   min    max
+National  144.0  77.27   81.90  19.60  24.6  100.0
+Rural     141.0  70.59   75.20  24.36   8.8  100.0
+Urban     144.0  94.75   96.15   5.43  76.6  100.0
+Gap       141.0  24.18   19.10  20.48  -0.1   87.9
