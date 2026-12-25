@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Access in South Asia</title>
+<style>
+:root{color-scheme:light;--ink:#14352c;--text:#283d36;--muted:#4e645a;--paper:#f3f6f2;--surface:#fff;--line:#d8e2da;--green:#086b53;--deep:#102d26;--light:#edf6ef;--focus:#146aaa;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text)}a{color:var(--green)}.banner{background:var(--deep);color:white;padding:2.75rem 0 2.6rem}.wrap{max-width:1200px;width:calc(100% - 4rem);margin:auto}.context{margin:0 0 .6rem;color:#bce1ce;font-size:.84rem;font-weight:680;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.06;letter-spacing:-.045em;margin:.12rem 0 .78rem;font-weight:720}.banner p:last-child{margin:0;line-height:1.55;color:#d7e7df;max-width:42rem}.content{padding:1.4rem 0 2rem}.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px}.controls{display:grid;grid-template-columns:1.35fr 1.35fr 1.8fr .72fr .72fr;gap:.9rem;padding:1rem 1.15rem}label{display:block;font-size:.875rem;font-weight:700;color:var(--ink);margin-bottom:.38rem}select,button{font:inherit;color:var(--ink);border:1px solid #bccfc2;border-radius:8px;background:#fff;min-height:43px}select{width:100%;padding:.55rem .55rem;font-size:.94rem}button{cursor:pointer;padding:.55rem .92rem;font-size:.9rem;font-weight:660}button:hover{background:var(--light)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.primary{color:#fff;background:var(--green);border-color:var(--green)}.primary:hover{background:#075641}.details{margin:1.1rem 0;display:grid;grid-template-columns:1.12fr 1fr 1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat{padding:.9rem 1rem;border-left:1px solid var(--line);min-width:0}.stat:first-child{border-left:0}.stat small{display:block;color:var(--muted);font-size:.8rem;font-weight:625}.stat strong{display:block;font-size:clamp(1.3rem,2.8vw,2rem);color:var(--ink);line-height:1.2;margin:.2rem 0;font-variant-numeric:tabular-nums}.stat:first-child strong{color:var(--green)}.stat span{font-size:.79rem;color:var(--muted)}.chart-panel{padding:1.15rem 1.22rem .96rem}h2{margin:0;color:var(--ink);letter-spacing:-.02em;font-size:1.4rem}p.sub{margin:.35rem 0 .85rem;color:var(--muted);line-height:1.5;font-size:.9rem}.legend{display:flex;flex-wrap:wrap;gap:.42rem 1rem;margin:0 0 .4rem;padding:0;list-style:none;font-size:.82rem;color:var(--text);min-height:1.4rem}.legend li{display:flex;gap:.43rem;align-items:center}.swatch{display:block;width:.85rem;height:.23rem;border-radius:.2rem}.plot-wrap{position:relative;width:100%;min-height:210px}.plot{display:block;width:100%;height:clamp(225px,32vw,405px);overflow:visible;touch-action:pan-y}.tooltip{position:absolute;background:#102d26;color:white;border-radius:8px;padding:.55rem .7rem;font-size:.79rem;line-height:1.45;pointer-events:none;min-width:118px;max-width:230px;box-shadow:0 3px 12px #14352c30;z-index:2}.tooltip strong{font-size:.83rem}.inspection{display:flex;align-items:center;gap:.55rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.65rem}.inspection label{font-size:.85rem;margin:0;white-space:nowrap}.inspection input{width:min(320px,40%);accent-color:var(--green)}.inspection output{font-weight:700;color:var(--ink);min-width:2.9rem}.inspection-text{margin:0;line-height:1.5}.footnote{margin:.6rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.5}.table-panel{margin-top:1rem;padding:.95rem 1.15rem}.table-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.table-actions{display:flex;gap:.55rem;flex-wrap:wrap}.data-wrap{overflow:auto;max-height:360px;margin-top:.9rem}table{border-collapse:collapse;width:100%;min-width:580px;font-size:.91rem}th,td{text-align:right;padding:.65rem;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{background:var(--light);position:sticky;top:0;color:var(--ink)}.sources{margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.83rem;color:var(--muted);line-height:1.55}.sources a{font-weight:640}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:820px){.wrap{width:calc(100% - 2rem)}.controls{grid-template-columns:repeat(4,minmax(0,1fr))}.control-country,.control-compare,.control-metric{grid-column:span 2}.stat{padding:.6rem}.banner{padding:2rem 0}}
+@media(max-width:550px){.wrap{width:calc(100% - 1.25rem)}.controls{grid-template-columns:repeat(2,minmax(0,1fr));padding:.8rem;gap:.65rem}.control-country,.control-compare{grid-column:auto}.control-metric{grid-column:span 2}.details{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.table-head,.inspection{align-items:flex-start;flex-wrap:wrap}.inspection-text{width:100%}.chart-panel,.table-panel{padding:.88rem}.banner{padding:1.65rem 0}.tooltip{max-width:170px}.plot{height:230px}}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="wrap">
+    <p class="context">SDG 7 · Data Exploration and Visualization</p>
+    <h1>Electricity access in South Asia</h1>
+    <p>Compare rural and urban electricity access across six countries from 2000 to 2023.</p>
+  </div>
+</header>
+<main class="wrap content">
+  <section class="controls panel" aria-label="Dashboard filters">
+    <div class="control-country"><label for="country">Country</label><select id="country"></select></div>
+    <div class="control-compare"><label for="compare">Compare with</label><select id="compare"></select></div>
+    <div class="control-metric"><label for="metric">Measure</label><select id="metric"><option value="gap">Urban minus rural gap</option><option value="rural">Rural access</option><option value="urban">Urban access</option><option value="national">National access</option></select></div>
+    <div><label for="from">From</label><select id="from"></select></div>
+    <div><label for="to">To</label><select id="to"></select></div>
+  </section>
+  <section class="details" aria-label="Selected country summary">
+    <div class="stat"><small id="summary-country"></small><strong id="summary-gap"></strong><span>Urban minus rural</span></div>
+    <div class="stat"><small>Rural access</small><strong id="summary-rural"></strong><span>Share of rural population</span></div>
+    <div class="stat"><small>Urban access</small><strong id="summary-urban"></strong><span>Share of urban population</span></div>
+    <div class="stat"><small>National access</small><strong id="summary-national"></strong><span>Share of total population</span></div>
+  </section>
+  <section class="chart-panel panel" aria-labelledby="chart-title">
+    <h2 id="chart-title"></h2>
+    <p id="chart-description" class="sub"></p>
+    <ul class="legend" id="legend" aria-label="Chart legend"></ul>
+    <div class="plot-wrap" id="plot-wrap">
+      <svg class="plot" id="plot" role="img" aria-labelledby="chart-title chart-description"></svg>
+      <div class="tooltip" id="tooltip" aria-hidden="true" hidden></div>
+    </div>
+    <div class="inspection">
+      <label for="inspect">Inspect year</label><input id="inspect" type="range" step="1"><output id="inspect-value" for="inspect"></output>
+      <p class="inspection-text" id="inspect-data" aria-live="polite"></p>
+    </div>
+    <p class="footnote" id="coverage"></p>
+  </section>
+  <section class="table-panel panel" aria-labelledby="data-title">
+    <div class="table-head">
+      <div><h2 id="data-title">Underlying data</h2><p class="footnote" id="row-count"></p></div>
+      <div class="table-actions"><button id="show-data" type="button" aria-expanded="false" aria-controls="data-wrap">Show table</button><button id="download" type="button" class="primary">Download CSV</button></div>
+    </div>
+    <div class="data-wrap" id="data-wrap" hidden>
+      <table><caption class="sr">Records for the selected countries and years</caption><thead><tr><th scope="col">Country</th><th scope="col">Year</th><th scope="col">National (%)</th><th scope="col">Rural (%)</th><th scope="col">Urban (%)</th><th scope="col">Gap (pp)</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p class="sr" id="download-status" aria-live="polite"></p>
+  </section>
+  <footer class="sources">
+    <span>Sources</span>
+    <a href="https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS">World Bank national</a>
+    <a href="https://data.worldbank.org/indicator/EG.ELC.ACCS.RU.ZS">rural</a>
+    <a href="https://data.worldbank.org/indicator/EG.ELC.ACCS.UR.ZS">urban</a>
+    <a href="https://www.un.org/en/energy/page/sdg7-targets-indicators">UN indicator 7.1.1</a>
+  </footer>
+</main>
+<noscript><p class="wrap">Enable JavaScript to use the dashboard filters and chart.</p></noscript>
+<script id="dataset" type="application/json">[{"country":"Bangladesh","code":"BGD","year":2000,"national":32.0,"rural":16.8,"urban":81.2,"gap":64.4},{"country":"Bangladesh","code":"BGD","year":2001,"national":35.0,"rural":21.5,"urban":77.6,"gap":56.1},{"country":"Bangladesh","code":"BGD","year":2002,"national":37.8,"rural":24.3,"urban":78.7,"gap":54.4},{"country":"Bangladesh","code":"BGD","year":2003,"national":40.5,"rural":27.1,"urban":79.7,"gap":52.6},{"country":"Bangladesh","code":"BGD","year":2004,"national":40.6,"rural":27.9,"urban":76.6,"gap":48.7},{"country":"Bangladesh","code":"BGD","year":2005,"national":44.2,"rural":30.2,"urban":82.6,"gap":52.4},{"country":"Bangladesh","code":"BGD","year":2006,"national":50.5,"rural":40.2,"urban":77.8,"gap":37.6},{"country":"Bangladesh","code":"BGD","year":2007,"national":46.5,"rural":32.5,"urban":82.1,"gap":49.6},{"country":"Bangladesh","code":"BGD","year":2008,"national":54.3,"rural":41.7,"urban":85.2,"gap":43.5},{"country":"Bangladesh","code":"BGD","year":2009,"national":57.1,"rural":44.7,"urban":86.4,"gap":41.7},{"country":"Bangladesh","code":"BGD","year":2010,"national":55.3,"rural":40.0,"urban":90.1,"gap":50.1},{"country":"Bangladesh","code":"BGD","year":2011,"national":59.6,"rural":45.7,"urban":90.2,"gap":44.5},{"country":"Bangladesh","code":"BGD","year":2012,"national":65.5,"rural":53.8,"urban":90.6,"gap":36.8},{"country":"Bangladesh","code":"BGD","year":2013,"national":61.5,"rural":48.6,"urban":88.0,"gap":39.4},{"country":"Bangladesh","code":"BGD","year":2014,"national":62.4,"rural":48.1,"urban":90.7,"gap":42.6},{"country":"Bangladesh","code":"BGD","year":2015,"national":74.0,"rural":63.8,"urban":93.6,"gap":29.8},{"country":"Bangladesh","code":"BGD","year":2016,"national":75.9,"rural":66.1,"urban":94.0,"gap":27.9},{"country":"Bangladesh","code":"BGD","year":2017,"national":88.0,"rural":81.6,"urban":99.5,"gap":17.9},{"country":"Bangladesh","code":"BGD","year":2018,"national":86.9,"rural":81.3,"urban":96.6,"gap":15.3},{"country":"Bangladesh","code":"BGD","year":2019,"national":92.2,"rural":88.9,"urban":97.8,"gap":8.9},{"country":"Bangladesh","code":"BGD","year":2020,"national":96.2,"rural":95.2,"urban":97.8,"gap":2.6},{"country":"Bangladesh","code":"BGD","year":2021,"national":99.0,"rural":98.5,"urban":99.7,"gap":1.2},{"country":"Bangladesh","code":"BGD","year":2022,"national":99.4,"rural":99.2,"urban":100.0,"gap":0.8},{"country":"Bangladesh","code":"BGD","year":2023,"national":99.5,"rural":99.6,"urban":99.5,"gap":-0.1},{"country":"Bhutan","code":"BTN","year":2000,"national":31.1,"rural":8.8,"urban":96.7,"gap":87.9},{"country":"Bhutan","code":"BTN","year":2001,"national":40.2,"rural":19.8,"urban":97.1,"gap":77.3},{"country":"Bhutan","code":"BTN","year":2002,"national":44.1,"rural":23.9,"urban":97.2,"gap":73.3},{"country":"Bhutan","code":"BTN","year":2003,"national":41.1,"rural":18.5,"urban":97.4,"gap":78.9},{"country":"Bhutan","code":"BTN","year":2004,"national":51.9,"rural":32.5,"urban":97.4,"gap":64.9},{"country":"Bhutan","code":"BTN","year":2005,"national":59.8,"rural":43.2,"urban":96.8,"gap":53.6},{"country":"Bhutan","code":"BTN","year":2006,"national":59.7,"rural":42.0,"urban":97.8,"gap":55.8},{"country":"Bhutan","code":"BTN","year":2007,"national":71.8,"rural":58.9,"urban":98.7,"gap":39.8},{"country":"Bhutan","code":"BTN","year":2008,"national":67.6,"rural":52.3,"urban":98.2,"gap":45.9},{"country":"Bhutan","code":"BTN","year":2009,"national":71.5,"rural":57.7,"urban":98.4,"gap":40.7},{"country":"Bhutan","code":"BTN","year":2010,"national":73.3,"rural":59.4,"urban":99.3,"gap":39.9},{"country":"Bhutan","code":"BTN","year":2011,"national":81.8,"rural":72.1,"urban":99.4,"gap":27.3},{"country":"Bhutan","code":"BTN","year":2012,"national":91.5,"rural":86.9,"urban":99.6,"gap":12.7},{"country":"Bhutan","code":"BTN","year":2013,"national":87.4,"rural":80.3,"urban":99.5,"gap":19.2},{"country":"Bhutan","code":"BTN","year":2014,"national":91.4,"rural":86.4,"urban":99.5,"gap":13.1},{"country":"Bhutan","code":"BTN","year":2015,"national":95.4,"rural":92.6,"urban":99.7,"gap":7.1},{"country":"Bhutan","code":"BTN","year":2016,"national":99.3,"rural":99.0,"urban":99.9,"gap":0.9},{"country":"Bhutan","code":"BTN","year":2017,"national":97.7,"rural":96.8,"urban":99.1,"gap":2.3},{"country":"Bhutan","code":"BTN","year":2018,"national":100.0,"rural":99.9,"urban":100.0,"gap":0.1},{"country":"Bhutan","code":"BTN","year":2019,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"Bhutan","code":"BTN","year":2020,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"Bhutan","code":"BTN","year":2021,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"Bhutan","code":"BTN","year":2022,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"Bhutan","code":"BTN","year":2023,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"India","code":"IND","year":2000,"national":60.3,"rural":49.2,"urban":89.4,"gap":40.2},{"country":"India","code":"IND","year":2001,"national":62.0,"rural":51.2,"urban":89.9,"gap":38.7},{"country":"India","code":"IND","year":2002,"national":62.3,"rural":51.3,"urban":90.4,"gap":39.1},{"country":"India","code":"IND","year":2003,"national":65.4,"rural":55.2,"urban":90.9,"gap":35.7},{"country":"India","code":"IND","year":2004,"national":64.4,"rural":53.4,"urban":91.3,"gap":37.9},{"country":"India","code":"IND","year":2005,"national":68.8,"rural":59.3,"urban":91.9,"gap":32.6},{"country":"India","code":"IND","year":2006,"national":67.9,"rural":57.3,"urban":93.1,"gap":35.8},{"country":"India","code":"IND","year":2007,"national":72.3,"rural":63.5,"urban":93.0,"gap":29.5},{"country":"India","code":"IND","year":2008,"national":74.1,"rural":65.7,"urban":93.6,"gap":27.9},{"country":"India","code":"IND","year":2009,"national":75.0,"rural":65.7,"urban":96.1,"gap":30.4},{"country":"India","code":"IND","year":2010,"national":76.3,"rural":68.4,"urban":94.0,"gap":25.6},{"country":"India","code":"IND","year":2011,"national":79.5,"rural":72.3,"urban":95.4,"gap":23.1},{"country":"India","code":"IND","year":2012,"national":79.9,"rural":72.4,"urban":96.1,"gap":23.7},{"country":"India","code":"IND","year":2013,"national":83.1,"rural":76.8,"urban":96.6,"gap":19.8},{"country":"India","code":"IND","year":2014,"national":85.1,"rural":79.4,"urban":97.1,"gap":17.7},{"country":"India","code":"IND","year":2015,"national":88.0,"rural":83.4,"urban":97.5,"gap":14.1},{"country":"India","code":"IND","year":2016,"national":89.6,"rural":85.3,"urban":98.2,"gap":12.9},{"country":"India","code":"IND","year":2017,"national":91.8,"rural":88.3,"urban":98.7,"gap":10.4},{"country":"India","code":"IND","year":2018,"national":95.7,"rural":93.9,"urban":99.1,"gap":5.2},{"country":"India","code":"IND","year":2019,"national":95.9,"rural":93.8,"urban":99.8,"gap":6.0},{"country":"India","code":"IND","year":2020,"national":96.5,"rural":95.2,"urban":99.0,"gap":3.8},{"country":"India","code":"IND","year":2021,"national":99.6,"rural":99.3,"urban":100.0,"gap":0.7},{"country":"India","code":"IND","year":2022,"national":99.2,"rural":99.1,"urban":100.0,"gap":0.9},{"country":"India","code":"IND","year":2023,"national":99.5,"rural":99.2,"urban":100.0,"gap":0.8},{"country":"Nepal","code":"NPL","year":2000,"national":29.9,"rural":21.3,"urban":85.4,"gap":64.1},{"country":"Nepal","code":"NPL","year":2001,"national":24.6,"rural":14.7,"urban":85.7,"gap":71.0},{"country":"Nepal","code":"NPL","year":2002,"national":36.4,"rural":28.0,"urban":86.4,"gap":58.4},{"country":"Nepal","code":"NPL","year":2003,"national":39.6,"rural":31.5,"urban":86.9,"gap":55.4},{"country":"Nepal","code":"NPL","year":2004,"national":37.2,"rural":28.5,"urban":87.4,"gap":58.9},{"country":"Nepal","code":"NPL","year":2005,"national":46.1,"rural":38.6,"urban":88.0,"gap":49.4},{"country":"Nepal","code":"NPL","year":2006,"national":51.2,"rural":44.1,"urban":90.1,"gap":46.0},{"country":"Nepal","code":"NPL","year":2007,"national":52.6,"rural":45.8,"urban":89.1,"gap":43.3},{"country":"Nepal","code":"NPL","year":2008,"national":56.0,"rural":49.5,"urban":89.7,"gap":40.2},{"country":"Nepal","code":"NPL","year":2009,"national":59.3,"rural":53.2,"urban":90.4,"gap":37.2},{"country":"Nepal","code":"NPL","year":2010,"national":68.6,"rural":63.2,"urban":95.5,"gap":32.3},{"country":"Nepal","code":"NPL","year":2011,"national":67.3,"rural":61.7,"urban":94.1,"gap":32.4},{"country":"Nepal","code":"NPL","year":2012,"national":75.2,"rural":70.9,"urban":95.5,"gap":24.6},{"country":"Nepal","code":"NPL","year":2013,"national":77.4,"rural":73.5,"urban":95.5,"gap":22.0},{"country":"Nepal","code":"NPL","year":2014,"national":84.9,"rural":82.1,"urban":97.7,"gap":15.6},{"country":"Nepal","code":"NPL","year":2015,"national":82.0,"rural":79.0,"urban":95.2,"gap":16.2},{"country":"Nepal","code":"NPL","year":2016,"national":90.7,"rural":89.8,"urban":94.5,"gap":4.7},{"country":"Nepal","code":"NPL","year":2017,"national":86.6,"rural":84.6,"urban":95.2,"gap":10.6},{"country":"Nepal","code":"NPL","year":2018,"national":93.9,"rural":93.5,"urban":95.8,"gap":2.3},{"country":"Nepal","code":"NPL","year":2019,"national":89.9,"rural":null,"urban":94.2,"gap":null},{"country":"Nepal","code":"NPL","year":2020,"national":89.9,"rural":null,"urban":94.2,"gap":null},{"country":"Nepal","code":"NPL","year":2021,"national":89.9,"rural":null,"urban":94.2,"gap":null},{"country":"Nepal","code":"NPL","year":2022,"national":91.3,"rural":93.7,"urban":97.7,"gap":4.0},{"country":"Nepal","code":"NPL","year":2023,"national":94.0,"rural":93.4,"urban":96.0,"gap":2.6},{"country":"Pakistan","code":"PAK","year":2000,"national":72.8,"rural":62.6,"urban":93.6,"gap":31.0},{"country":"Pakistan","code":"PAK","year":2001,"national":73.9,"rural":63.9,"urban":93.9,"gap":30.0},{"country":"Pakistan","code":"PAK","year":2002,"national":74.9,"rural":65.3,"urban":94.1,"gap":28.8},{"country":"Pakistan","code":"PAK","year":2003,"national":76.0,"rural":66.7,"urban":94.3,"gap":27.6},{"country":"Pakistan","code":"PAK","year":2004,"national":77.0,"rural":68.0,"urban":94.6,"gap":26.6},{"country":"Pakistan","code":"PAK","year":2005,"national":78.1,"rural":69.4,"urban":94.9,"gap":25.5},{"country":"Pakistan","code":"PAK","year":2006,"national":79.1,"rural":70.8,"urban":95.2,"gap":24.4},{"country":"Pakistan","code":"PAK","year":2007,"national":80.2,"rural":72.2,"urban":95.5,"gap":23.3},{"country":"Pakistan","code":"PAK","year":2008,"national":81.4,"rural":73.7,"urban":95.8,"gap":22.1},{"country":"Pakistan","code":"PAK","year":2009,"national":82.5,"rural":75.2,"urban":96.2,"gap":21.0},{"country":"Pakistan","code":"PAK","year":2010,"national":87.1,"rural":82.1,"urban":96.5,"gap":14.4},{"country":"Pakistan","code":"PAK","year":2011,"national":87.8,"rural":82.9,"urban":96.9,"gap":14.0},{"country":"Pakistan","code":"PAK","year":2012,"national":88.6,"rural":83.8,"urban":97.3,"gap":13.5},{"country":"Pakistan","code":"PAK","year":2013,"national":89.3,"rural":84.8,"urban":97.6,"gap":12.8},{"country":"Pakistan","code":"PAK","year":2014,"national":90.1,"rural":85.8,"urban":97.9,"gap":12.1},{"country":"Pakistan","code":"PAK","year":2015,"national":91.0,"rural":86.9,"urban":98.2,"gap":11.3},{"country":"Pakistan","code":"PAK","year":2016,"national":91.8,"rural":88.0,"urban":98.5,"gap":10.5},{"country":"Pakistan","code":"PAK","year":2017,"national":92.7,"rural":89.1,"urban":98.8,"gap":9.7},{"country":"Pakistan","code":"PAK","year":2018,"national":93.4,"rural":90.1,"urban":99.1,"gap":9.0},{"country":"Pakistan","code":"PAK","year":2019,"national":93.9,"rural":90.7,"urban":99.3,"gap":8.6},{"country":"Pakistan","code":"PAK","year":2020,"national":94.5,"rural":91.5,"urban":99.6,"gap":8.1},{"country":"Pakistan","code":"PAK","year":2021,"national":94.9,"rural":91.9,"urban":99.9,"gap":8.0},{"country":"Pakistan","code":"PAK","year":2022,"national":95.0,"rural":93.0,"urban":100.0,"gap":7.0},{"country":"Pakistan","code":"PAK","year":2023,"national":95.6,"rural":92.8,"urban":100.0,"gap":7.2},{"country":"Sri Lanka","code":"LKA","year":2000,"national":70.3,"rural":66.2,"urban":88.7,"gap":22.5},{"country":"Sri Lanka","code":"LKA","year":2001,"national":63.6,"rural":58.7,"urban":85.3,"gap":26.6},{"country":"Sri Lanka","code":"LKA","year":2002,"national":80.7,"rural":78.3,"urban":91.3,"gap":13.0},{"country":"Sri Lanka","code":"LKA","year":2003,"national":75.0,"rural":71.5,"urban":90.6,"gap":19.1},{"country":"Sri Lanka","code":"LKA","year":2004,"national":76.5,"rural":73.2,"urban":91.3,"gap":18.1},{"country":"Sri Lanka","code":"LKA","year":2005,"national":78.1,"rural":75.0,"urban":92.0,"gap":17.0},{"country":"Sri Lanka","code":"LKA","year":2006,"national":82.0,"rural":79.3,"urban":94.4,"gap":15.1},{"country":"Sri Lanka","code":"LKA","year":2007,"national":80.0,"rural":76.6,"urban":95.3,"gap":18.7},{"country":"Sri Lanka","code":"LKA","year":2008,"national":82.9,"rural":80.3,"urban":94.2,"gap":13.9},{"country":"Sri Lanka","code":"LKA","year":2009,"national":87.1,"rural":85.2,"urban":95.6,"gap":10.4},{"country":"Sri Lanka","code":"LKA","year":2010,"national":85.3,"rural":83.0,"urban":95.6,"gap":12.6},{"country":"Sri Lanka","code":"LKA","year":2011,"national":87.8,"rural":85.7,"urban":96.8,"gap":11.1},{"country":"Sri Lanka","code":"LKA","year":2012,"national":87.0,"rural":84.7,"urban":97.3,"gap":12.6},{"country":"Sri Lanka","code":"LKA","year":2013,"national":90.2,"rural":88.5,"urban":98.0,"gap":9.5},{"country":"Sri Lanka","code":"LKA","year":2014,"national":92.7,"rural":91.3,"urban":98.8,"gap":7.5},{"country":"Sri Lanka","code":"LKA","year":2015,"national":94.3,"rural":93.2,"urban":99.6,"gap":6.4},{"country":"Sri Lanka","code":"LKA","year":2016,"national":97.5,"rural":97.2,"urban":99.0,"gap":1.8},{"country":"Sri Lanka","code":"LKA","year":2017,"national":97.5,"rural":96.9,"urban":100.0,"gap":3.1},{"country":"Sri Lanka","code":"LKA","year":2018,"national":99.6,"rural":99.5,"urban":100.0,"gap":0.5},{"country":"Sri Lanka","code":"LKA","year":2019,"national":99.8,"rural":99.7,"urban":100.0,"gap":0.3},{"country":"Sri Lanka","code":"LKA","year":2020,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"Sri Lanka","code":"LKA","year":2021,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"Sri Lanka","code":"LKA","year":2022,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0},{"country":"Sri Lanka","code":"LKA","year":2023,"national":100.0,"rural":100.0,"urban":100.0,"gap":0.0}]</script>
+<script>
+"use strict";
+const data = JSON.parse(document.querySelector("#dataset").textContent);
+const byId = id => document.getElementById(id);
+const country = byId("country"), compare = byId("compare"), metric = byId("metric");
+const from = byId("from"), to = byId("to"), inspect = byId("inspect");
+const chart = byId("plot"), chartWrap = byId("plot-wrap"), tooltip = byId("tooltip");
+const countries = [...new Set(data.map(row => row.country))];
+const years = [...new Set(data.map(row => row.year))].sort((a, b) => a - b);
+const lookup = new Map(data.map(row => [row.country + "/" + row.year, row]));
+const colors = ["#086b53", "#a64c18", "#3466a2", "#a13e66", "#796120", "#6544a0"];
+const dashes = ["", "8 4", "3 4", "12 4", "4 3 2 3", "10 3 2 3"];
+const measures = {
+  gap: {title:"Urban minus rural electricity access", unit:"pp", axis:"Percentage points"},
+  rural: {title:"Rural electricity access", unit:"%", axis:"Percent of rural population"},
+  urban: {title:"Urban electricity access", unit:"%", axis:"Percent of urban population"},
+  national: {title:"National electricity access", unit:"%", axis:"Percent of total population"}
+};
+const options = entries => entries.map(([value, name]) => `<option value="${value}">${name}</option>`).join("");
+country.innerHTML = options(countries.map(name => [name, name]));
+from.innerHTML = to.innerHTML = options(years.map(year => [year, year]));
+country.value = "India";
+from.value = String(years[0]);
+to.value = String(years.at(-1));
+inspect.value = to.value;
+function updateComparison(desired) {
+  compare.innerHTML = options([["", "No comparison"], ["all", "All six countries"],
+    ...countries.filter(name => name !== country.value).map(name => [name, name])]);
+  compare.value = desired === country.value ? "" : desired;
+}
+updateComparison("Pakistan");
+
+function format(value, unit = "") {
+  if (value === null || value === undefined) return "—";
+  return (Object.is(value, -0) ? 0 : value).toFixed(1) + (unit === "pp" ? " pp" : unit);
+}
+
+function view() {
+  const names = compare.value === "all"
+    ? [country.value, ...countries.filter(name => name !== country.value)]
+    : [country.value, ...[compare.value].filter(Boolean)];
+  const start = Number(from.value), end = Number(to.value), key = metric.value;
+  const rows = data.filter(row => names.includes(row.country) && row.year >= start && row.year <= end);
+  return { names, start, end, key, rows, measure:measures[key] };
+}
+
+function axisBounds(values, key) {
+  if (key !== "gap") return [0, 100, 25];
+  if (!values.length) return [0, 10, 2];
+  const span = Math.max(5, Math.max(...values) - Math.min(0, ...values));
+  const step = span > 65 ? 20 : span > 26 ? 10 : span > 10 ? 5 : 2;
+  return [Math.floor(Math.min(0, ...values)/step)*step, Math.max(step, Math.ceil(Math.max(0, ...values)/step)*step), step];
+}
+
+let graph;
+function renderGraph(state) {
+  const {names, start, end, key, rows, measure} = state;
+  const width = Math.max(250, Math.round(chart.clientWidth || 800));
+  const height = Math.round(chart.clientHeight || 370);
+  const narrow = width < 480;
+  const left = narrow ? 32 : 48, right = narrow ? 18 : 24, top = 22, bottom = 35;
+  const plotWidth = width - left - right, plotHeight = height - top - bottom;
+  const values = rows.map(row => row[key]).filter(value => value !== null);
+  const [min, max, step] = axisBounds(values, key);
+  const x = year => left + (start === end ? plotWidth / 2 : (year-start)/(end-start)*plotWidth);
+  const y = value => top + (max-value)/(max-min)*plotHeight;
+  const font = narrow ? 10 : 12;
+  let markup = "";
+  for (let value=min; value<=max; value+=step) {
+    const position = y(value);
+    markup += `<line x1="${left}" x2="${width-right}" y1="${position}" y2="${position}" stroke="${value===0 ? "#a1b7a8" : "#e0e8e1"}" />`;
+    markup += `<text x="${left-7}" y="${position+4}" text-anchor="end" fill="#4d6257" font-size="${font}">${value}</text>`;
+  }
+  const every = Math.max(1, Math.ceil((end-start)/(narrow ? 4 : 8)));
+  const ticks = years.filter(year => year >= start && year <= end && (year-start) % every === 0);
+  if (ticks.at(-1) < end) {
+    if (ticks.length>1 && end-ticks.at(-1)<every*.6) ticks.pop();
+    ticks.push(end);
+  }
+  for (const year of ticks) {
+    markup += `<text x="${x(year)}" y="${height-10}" text-anchor="middle" fill="#4d6257" font-size="${font}">${year}</text>`;
+  }
+  names.forEach((name,i) => {
+    let path = "";
+    let previousYear = null;
+    const observed = [];
+    for (let year=start; year<=end; year++) {
+      const value = lookup.get(name + "/" + year)?.[key];
+      if (value === null || value === undefined) {
+        previousYear = null;
+        continue;
+      }
+      const command = previousYear === year-1 ? "L" : "M";
+      path += `${command}${x(year).toFixed(2)},${y(value).toFixed(2)} `;
+      previousYear = year;
+      observed.push({year,value});
+    }
+    if (!observed.length) return;
+    markup += `<path d="${path}" fill="none" stroke="${colors[i]}" stroke-width="${i===0 ? 3 : 2.3}" stroke-dasharray="${dashes[i]}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const observedYears = new Set(observed.map(row => row.year));
+    for (const point of observed) {
+      if (observedYears.has(point.year-1) || observedYears.has(point.year+1)) continue;
+      markup += `<circle cx="${x(point.year)}" cy="${y(point.value)}" r="4" fill="${colors[i]}"/>`;
+    }
+  });
+  if (!values.length) {
+    markup += `<text x="${left+plotWidth/2}" y="${top+plotHeight/2}" text-anchor="middle" fill="#4d6257" font-size="${narrow ? 13 : 16}">No values in this selection</text>`;
+  }
+  markup += '<g id="marker" aria-hidden="true"></g>';
+  chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  chart.innerHTML = markup;
+  graph = {x,y,left,right,width,top,height,bottom,start,end};
+}
+
+function setInspection(year) {
+  const state = view(), {names,key,measure} = state;
+  inspect.value = String(year);
+  byId("inspect-value").textContent = year;
+  const readings = names.map((name,i) => ({name, i, value:lookup.get(name + "/" + year)?.[key]}));
+  byId("inspect-data").textContent = readings.map(({name,value}) =>
+    `${name} ${value === null || value === undefined ? "missing" : format(value,measure.unit)}`).join(" · ");
+  const gx = graph.x(year), yEnd = graph.height-graph.bottom;
+  byId("marker").innerHTML = `<line x1="${gx}" x2="${gx}" y1="${graph.top}" y2="${yEnd}" stroke="#92aea0" stroke-dasharray="3 4" stroke-width="1"/>` +
+    readings.filter(r => r.value !== null && r.value !== undefined).map(r =>
+      `<circle cx="${gx}" cy="${graph.y(r.value)}" r="4.5" fill="${colors[r.i]}" stroke="white" stroke-width="1.5"/>`).join("");
+  return readings;
+}
+
+function render(resetYear = false) {
+  const state = view(), {names,start,end,key,rows,measure} = state;
+  const selected = lookup.get(names[0] + "/" + end);
+  byId("summary-country").textContent = `${names[0]} in ${end}`;
+  for (const item of ["gap","rural","urban","national"]) {
+    byId("summary-" + item).textContent = format(selected?.[item], measures[item].unit);
+  }
+  byId("chart-title").textContent = measure.title;
+  byId("chart-description").textContent = `${start === end ? start : start + "–" + end} · ${measure.axis}`;
+  byId("legend").innerHTML = names.map((name,i) => `<li><span class="swatch" style="background:${colors[i]}" aria-hidden="true"></span>${name}</li>`).join("");
+  const missing = rows.filter(row => row[key] === null).length;
+  byId("coverage").textContent = missing
+    ? `${missing} missing ${missing===1 ? "observation" : "observations"} in this view. Missing values appear as breaks or blank cells.`
+    : "Source: World Bank annual estimates. The dashboard uses a fixed project dataset.";
+  byId("row-count").textContent = `${rows.length} country-year ${rows.length === 1 ? "record" : "records"} in this view`;
+  byId("rows").innerHTML = rows.map(row => `<tr><th scope="row">${row.country}</th><td>${row.year}</td>${["national","rural","urban","gap"].map(k=>`<td>${format(row[k])}</td>`).join("")}</tr>`).join("");
+  const priorYear = Number(inspect.value);
+  inspect.min = start;
+  inspect.max = end;
+  inspect.disabled = start === end;
+  renderGraph(state);
+  setInspection(resetYear ? end : Math.max(start,Math.min(end,priorYear)));
+  tooltip.hidden = true;
+}
+country.addEventListener("change", () => {updateComparison(compare.value);render(true);});
+compare.addEventListener("change", () => render());
+metric.addEventListener("change", () => render());
+from.addEventListener("change", () => {if (+from.value > +to.value) to.value=from.value;render(true);});
+to.addEventListener("change", () => {if (+to.value < +from.value) from.value=to.value;render(true);});
+inspect.addEventListener("input", () => {tooltip.hidden=true;setInspection(Number(inspect.value));});
+chart.addEventListener("pointermove", event => {
+  const rect = chart.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (event.clientX-rect.left-graph.left)/(graph.width-graph.left-graph.right)));
+  const year = Math.round(graph.start + ratio*(graph.end-graph.start));
+  const readings = setInspection(year);
+  tooltip.innerHTML = `<strong>${year}</strong>` + readings.map(({name,value}) =>
+    `<div>${name} ${value === null || value === undefined ? "missing" : format(value,view().measure.unit)}</div>`).join("");
+  tooltip.hidden = false;
+  const left = Math.max(0,Math.min(chartWrap.clientWidth-tooltip.offsetWidth,graph.x(year)+10));
+  tooltip.style.left = left + "px";
+  tooltip.style.top = "6px";
+});
+chart.addEventListener("pointerleave", () => {tooltip.hidden=true;});
+byId("show-data").addEventListener("click", () => {
+  const panel=byId("data-wrap"), button=byId("show-data");
+  panel.hidden = !panel.hidden;
+  button.setAttribute("aria-expanded", String(!panel.hidden));
+  button.textContent = panel.hidden ? "Show table" : "Hide table";
+});
+byId("download").addEventListener("click", () => {
+  const {rows,start,end} = view();
+  const fields = ["country","code","year","national","rural","urban","gap"];
+  const header = "country,country_code,year,electricity_access_pct,rural_access_pct,urban_access_pct,urban_rural_gap_pp";
+  const csv = [header, ...rows.map(row => fields.map(key => row[key] ?? "").join(","))].join("\n") + "\n";
+  const url = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `electricity_access_${start}_${end}.csv`;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  byId("download-status").textContent = `CSV downloaded with ${rows.length} records.`;
+});
+window.addEventListener("resize", () => {renderGraph(view());setInspection(Number(inspect.value));tooltip.hidden=true;});
+render(true);
+</script>
+</body>
+</html>
